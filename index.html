@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBrace Medical Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "⚕️";
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.25rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            border-bottom-color: #4da6ff;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Heading */
+        .section-title {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #0066cc, #00d4ff);
+            border-radius: 2px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Guide Grid */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .guide-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.2);
+        }
+
+        .guide-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e0f0ff 0%, #cce5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .guide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .guide-image.placeholder {
+            color: #0066cc;
+            opacity: 0.6;
+        }
+
+        .guide-content {
+            padding: 1.8rem;
+        }
+
+        .guide-title {
+            font-size: 1.4rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .guide-steps {
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .guide-steps li {
+            counter-increment: step;
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .guide-steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .guide-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guide-points li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .guide-points li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Category Filter */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #0066cc;
+            background: white;
+            color: #0066cc;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Device Section */
+        .device-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .device-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0f0ff 0%, #cce5ff 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .device-main-image {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.2);
+        }
+
+        .device-info {
+            padding: 1rem;
+        }
+
+        .device-info h2 {
+            font-size: 2rem;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .device-info>p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .device-info h3 {
+            font-size: 1.2rem;
+            color: #0052a3;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .device-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .device-features li {
+            padding: 0.6rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .device-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Responsive Device Section */
+        @media (max-width: 768px) {
+            .device-showcase {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .device-image-container {
+                min-height: 300px;
+            }
+
+            .device-main-image {
+                max-height: 300px;
+            }
+
+            .device-info h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, #e8f4ff 0%, #d4e8ff 100%);
+            border-left: 5px solid #0066cc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .tips-section h3 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .tips-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-section li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.7rem;
+            color: #444;
+        }
+
+        .tips-section li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                display: none;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .guides-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .guide-image {
+                min-height: 220px;
+            }
+
+            .guide-image img {
+                max-height: 300px;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .device-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .device-image-container {
+                min-height: 300px;
+            }
+
+            .device-main-image {
+                max-height: 300px;
+            }
+        }
+
+        /* Mobile Phones - Extra Small Screens */
+        @media (max-width: 480px) {
+            header {
+                padding: 0.75rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .logo::before {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                padding-bottom: 0.75rem;
+            }
+
+            .section-title::after {
+                width: 80px;
+                height: 3px;
+            }
+
+            .section-description {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            main {
+                padding: 0.75rem;
+            }
+
+            .guides-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .guide-card {
+                border-radius: 8px;
+            }
+
+            .guide-image {
+                height: 200px;
+                min-height: 200px;
+            }
+
+            .guide-image img {
+                max-height: 200px;
+            }
+
+            .guide-content {
+                padding: 1rem;
+            }
+
+            .guide-title {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .guide-points li {
+                font-size: 0.9rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .device-showcase {
+                gap: 1rem;
+            }
+
+            .device-image-container {
+                padding: 1rem;
+                min-height: 250px;
+            }
+
+            .device-main-image {
+                max-height: 250px;
+            }
+
+            .device-info h2 {
+                font-size: 1.5rem;
+            }
+
+            .device-info>p {
+                font-size: 1rem;
+            }
+
+            .device-info h3 {
+                font-size: 1.1rem;
+                margin-top: 1rem;
+            }
+
+            .tips-section {
+                padding: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .tips-section h3 {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .tips-section li {
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+            }
+
+            footer {
+                padding: 1rem;
+                margin-top: 2rem;
+            }
+
+            .footer-content p {
+                font-size: 0.9rem;
+                margin-bottom: 0.3rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .guide-card {
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .guide-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .guide-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .guide-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .guide-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .guide-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .guide-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">SmartBrace Medical Guide</div>
+            <nav>
+                <a href="#setup">Setup</a>
+                <a href="#devices">Devices</a>
+                <a href="#monitoring">Monitoring</a>
+                <a href="#tips">Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Getting Started Section -->
+        <section id="setup">
+            <h1 class="section-title">Getting Started</h1>
+            <p class="section-description">Learn how to set up and configure your SmartBrace medical monitoring system
+            </p>
+
+            <div class="guides-grid">
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/2.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Welcome to SmartBrace</h2>
+                        <ul class="guide-points">
+                            <li>Before setting up the SmartBrace App, be sure that your device is worn on your wrist and
+                                is powered on.</li>
+                            <li>Upon opening SmartBrace, the Patient Setup page will appear.</li>
+                            <li>If prompted to allow notifications, tap <b>“Allow”</b>.</li>
+                            <li><b>Enter Patient Information:</b>
+                                Patient Name,
+                                Patient Phone Number,
+                                Patient Email.</li>
+                            <li><b>Enter Caregiver Information:</b>
+                                Caregiver Name,
+                                Caregiver Phone Number,
+                                Caregiver Email.</li>
+                            <li>After filling in all required details, tap <b>“Save and Continue”</b> to proceed. </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/4.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Initial Health Data Entry</h2>
+                        <ul class="guide-points">
+                            <li>After completing the previous step, you will be directed to the next page.</li>
+                            <li><b>Enter Patient Details:</b>
+                                Patient Age.</li>
+                            <li><b>Select from dropdown menus:</b></li>
+                            <li>Heart Disease status (choose from the list provided).</li>
+                            <li>SpO₂ level (choose from the list provided).</li>
+                            <li>Once all fields are completed, tap <b>“Submit”</b> to continue.</li>
+                            <li>The medical result summary will be displayed at the end to help check the patient's
+                                health status and highlight any abnormalities.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/10.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Selecting Your Role</h2>
+                        <ul class="guide-points">
+                            <li><b>On the next page, you will be asked to select your role:</b>
+
+                                Standalone,
+                                Caregiver,
+                                Patient.</li>
+                            <li><b>Based on your selection:</b></li>
+                            <li><b><i>If you choose Patient:</i></b>
+
+                                You will be asked to enter the Caregiver Device ID for future live tracking.</li>
+                            <li><b><i>If you choose Caregiver:</i></b>
+
+                                You will be asked to enter the Patient Device ID for future live tracking.</li>
+                            <li><b><i>If you choose Standalone:</i></b>
+
+                                No additional information is required.</li>
+                            <li>Your Device ID will always be displayed in a box on the same page for all options, and
+                                you should save it for future use.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/15.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Switching Themes</h2>
+                        <ul class="guide-points">
+                            <li>Once all previous steps are completed, you will arrive at the Home Page.</li>
+                            <li><b>Theme Settings:</b></li>
+                            <li>To switch from Dark Mode to Light Mode, click the sun icon.</li>
+                            <li>To switch from Light Mode to Dark Mode, click the moon icon.</li>
+                            <li>The selected theme will be applied instantly across the app.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/14.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Connecting Your Device</h2>
+                        <ul class="guide-points">
+                            <li><b>Open the Bluetooth Devices section by tapping either:</b>
+
+                                <b><i>“Connect your device”</i></b> in the middle of the screen, or
+                                The <b><i>“Devices”</i></b> button at the bottom of the screen.
+                            </li>
+                            <li><b>Turn on Bluetooth:</b>
+
+                                Enable Bluetooth on your smartphone or tablet.</li>
+                            <li><b>Find Device:</b>
+
+                                Search for a device named <b><i>“SmartWatch”</i></b>.</li>
+                            <li><b>Connect:</b>
+
+                                Tap “Connect” next to your SmartBrace wearable.</li>
+                            <li><b>Wait:</b>
+
+                                Allow 2–3 seconds for the connection to be successfully established.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/17.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Understanding the Home Screen</h2>
+                        <ul class="guide-points">
+                            <li><b>Main Sections:</b></li>
+                            <li><b>SmartBrace AI Brain:</b>
+
+                                Displays AI usage and how effectively it has learned user habits.</li>
+                            <li><b>Patient Tracking:</b>
+
+                                Allows caregivers to track patients using the previously entered Device ID.</li>
+                            <li><b>Medical Analytics:</b>
+
+                                Provides health insights and highlights potential risks based on collected data.</li>
+                            <li><b>Activity Indicators:</b>
+
+                                View total number of falls detected,
+                                View total number of false alarms.</li>
+                            <li><b>Additional Health Input:</b>
+
+                                Patients can enter their Blood Glucose level,
+                                Helps improve health analysis and fall prediction accuracy.</li>
+                            <li><b>Medication Tracking:</b>
+
+                                View total number of pills taken,
+                                View total number of pills missed,
+                                Helps monitor and maintain medication adherence.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/health.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Reading Health Metrics</h2>
+                        <ul class="guide-points">
+                            <li>In this section, ensure your device is <b>properly connected.</b></li>
+                            <li>A green <b>“Connected”</b> indicator should be visible.</li>
+                            <li><b>Live Monitoring:</b></li>
+                            <li><b>The app continuously tracks your vital data, including:</b>
+                                BPM (Heart Rate),
+                                SpO₂ (Oxygen Level),
+                                Tilt Angle,
+                                Acceleration,
+                                These values are updated in real-time as you move.</li>
+                            <li><b>Fall Detection:</b></li>
+                            <li><b>If a fall is detected, a prompt will appear with two options:</b>
+
+                                <b><i>“Confirm”</i></b> → if you have fallen and need help,
+                                <b><i>“Cancel”</i></b> → if it was a false alarm.
+                            </li>
+                            <li><b>If no response is given (e.g., loss of consciousness):</b>
+
+                                The app will <b>automatically send an SMS</b> to the caregiver
+                                The message will include your <b>details and status</b> for immediate assistance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/28.jpeg">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Fall Detection & Emergency Alerts</h2>
+                        <ul class="guide-points">
+                            <li>When a fall is detected and no response is given, the app automatically sends an
+                                <b>alert message</b> to the caregiver.
+                            </li>
+                            <li><b>Alert Message Includes:</b>
+
+                                <b>Patient Name,</b>
+                                <b>Date and Time</b> of the fall,
+                                <b>Heart Rate (BPM),</b>
+                                <b>SpO₂ Level (%),</b>
+                                <b>Tilt Angle (°),</b>
+                                <b>GPS Coordinates</b> (latitude & longitude),
+                                <b>Google Maps link</b> for exact location tracking.
+                            <li>The message ends with a notice indicating that <b>immediate attention</b> may be
+                                required.</li>
+                            <li>This ensures the caregiver can quickly locate and assist the patient in emergency
+                                situations.</li>
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="monitoring">
+            <h1 class="section-title">Health Monitoring</h1>
+            <p class="section-description">Master the medical analytics and tracking features</p>
+
+            <div class="guides-grid">
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/19.jpeg">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Overall Risk Score</h2>
+                        <ul class="guide-points">
+                            <li>When you select <b>“Medical Analytics”</b>, a detailed health insights dashboard will
+                                appear.</li>
+                            <li><b>Risk Overview:</b>
+                                Displays an <b>Overall Risk Score</b> with a status indicator (e.g., Low, Medium, High),
+                                Provides a quick summary of the patient's current health condition.</li>
+                            <li><b>Risk Components:</b></li>
+                            <li>Breakdown of individual risk factors, including:
+
+                                <b>
+                                    Heart Rate Risk,
+                                    Oxygen Saturation Risk,
+                                    Movement/Acceleration Risk,
+                                    Battery Risk,
+                                    Fall History Risk
+                                </b>.
+                            </li>
+                            <li><b>Navigation Tabs (Top Section):</b></li>
+                            <li><b>Risk</b> → Shows overall and detailed risk analysis.</li>
+                            <li><b>Trends</b> → Displays changes in vital signs over time.</li>
+                            <li><b>Correlation</b> → Analyzes relationships between different health metrics.</li>
+                            <li><b>Patterns</b> → Identifies recurring behaviors or health patterns.</li>
+                            <li><b>Scenarios</b> → Simulates possible health situations.</li>
+                            <li><b>Comparison</b> → Compares current data with past records.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/20.jpeg">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Tracking Vital Signs Trends</h2>
+                        <ul class="guide-points">
+                            <li>Displays key metrics such as:</li>
+                            <li><b>Heart Rate:</b>
+
+                                Current value,
+                                Average value,
+                                Trend status (e.g., Stable).</li>
+                            <li><b>Oxygen Saturation (SpO₂):</b>
+
+                                Current value,
+                                Average value,
+                                Trend status.</li>
+                            <li>Shows the number of data points collected within the last 24 hours.</li>
+                            <li>This section helps monitor changes in health over time and detect any unusual patterns.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/27.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Managing Medications</h2>
+                        <ul class="guide-points">
+                            <li>There is a <b>Medication Management</b> page for tracking and reminders.</li>
+                            <li><b>Adding Medication:</b></li>
+                            <li>Tap the <b>“+” (Add)</b> button.</li>
+                            <li>Enter the following details:
+
+                                <b>
+                                    Medication Name,
+                                    Dose,
+                                    Reminder Time.
+                                </b>.
+                            </li>
+                            <li>Tap <b>“Save”</b> to add the medication.</li>
+                            <li><b>Reminders & Notifications:</b>
+
+                                The app will send notifications when it is time to take the medication.</li>
+                            <li><b>Missed Medication Alert:</b>
+                                <b>If the patient does not confirm taking the medication within 2 minutes,</b>
+
+                                The app will automatically send an SMS alert to the caregiver,
+                                This ensures timely follow-up and medication adherence.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/22.jpeg">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Understanding Pattern Detection</h2>
+                        <ul class="guide-points">
+                            <li>The <b>Medical Analytics</b> section also includes pattern detection:</li>
+                            <li>Identifies <b>recurring patterns</b> in the patient's health data.</li>
+                            <li>Analyzes trends in:
+
+                                <b>
+                                    Vital signs (BPM, SpO₂),
+                                    Movement and activity.
+                                </b>.
+                            </li>
+                            <li>Helps detect <b>early warning signs</b> or unusual behavior over time.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/23.jpeg">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Medical Scenarios & Responses</h2>
+                        <ul class="guide-points">
+                            <li>The <b>Medical Analytics</b> section also includes:</li>
+                            <li>Simulates <b>possible medical situations</b> based on current data.</li>
+                            <li>Provides <b>recommended actions or responses</b> for each scenario.</li>
+                            <li>Helps caregivers and patients <b>react quickly and appropriately</b> in case of risk.
+                            </li>
+                            <li>These pages enhance predictive analysis and support better decision-making for patient
+                                safety.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="assets/26.png">
+                    </div>
+                    <div class="guide-content">
+                        <h2 class="guide-title">Using the AI Health Assistant</h2>
+                        <ul class="guide-points">
+                            <li>Access the AI Health Assistant from the bottom navigation menu.</li>
+                            <li><b>Using the AI Assistant:</b></li>
+                            <li>Ask questions about:
+
+                                <b>
+                                    Health tips,
+                                    Sensor readings
+                                </b>.
+                            </li>
+                            <li>Receive instant guidance on:
+
+                                <b>
+                                    Fall prevention strategies.
+                                </b>
+                            </li>
+                            <li>Get help with:
+
+                                <b>
+                                    Troubleshooting device issues.
+                                </b>
+                            </li>
+                            <li><b>Smart Learning:</b></li>
+                            <li>The AI continuously <b>learns your habits and usage patterns</b>,
+                                Adapts to your <b>behavior and preferences</b> for more personalized insights,
+                                The assistant is available <b>24/7</b> for health-related support.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="devices">
+            <h1 class="section-title">SmartBrace Device</h1>
+            <p class="section-description">Meet your wearable health monitoring companion</p>
+
+            <div class="device-showcase">
+                <div class="device-image-container">
+                    <img src="assets/AssemblyAesthetic.png" alt="SmartBrace Wearable Device" class="device-main-image">
+                </div>
+                <div class="device-info">
+                    <h2>SmartBrace</h2>
+                    <p>Real-time fall + vital monitoring</p>
+
+                    <h3>Key Features:</h3>
+                    <ul class="device-features">
+                        <li>Continuous heart rate monitoring (BPM)</li>
+                        <li>Blood oxygen level tracking (SpO2)</li>
+                        <li>Advanced fall detection technology</li>
+                        <li>GPS location tracking for emergencies</li>
+                        <li>Tilt angle detection for fall prevention</li>
+                        <li>Long-lasting battery life</li>
+                        <li>Bluetooth connectivity to smartphone app</li>
+                        <li>Water-resistant design for daily wear</li>
+                    </ul>
+
+                    <h3>Display Screen:</h3>
+                    <ul class="device-features">
+                        <li><strong>Heart Rate:</strong> Real-time BPM reading</li>
+                        <li><strong>SpO2 Level:</strong> Oxygen saturation percentage</li>
+                        <li><strong>Status Indicators:</strong> Battery, connection, alerts</li>
+                        <li><strong>Alerts:</strong> Fall detection, health warnings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips">
+            <div class="tips-section">
+                <h3>Important Safety Tips</h3>
+                <ul>
+                    <li>Always keep your device charged above 20% battery</li>
+                    <li>Wear the SmartBrace consistently for accurate fall detection</li>
+                    <li>Respond to fall alerts promptly to prevent emergency dispatch</li>
+                    <li>Keep your emergency contacts updated in your profile</li>
+                    <li>Review your health metrics daily for any concerning changes</li>
+                    <li>Maintain medication schedules to reduce health risks</li>
+                    <li>Ensure Bluetooth remains enabled for continuous monitoring</li>
+                    <li>Contact your healthcare provider with unusual health patterns</li>
+                </ul>
+            </div>
+
+            <div class="tips-section"
+                style="margin-top: 1.5rem; border-left-color: #00d4ff; background: linear-gradient(135deg, #e0f7ff 0%, #ccf0ff 100%);">
+                <h3 style="color: #0099cc;">Quick Reference: Healthy Ranges</h3>
+                <ul>
+                    <li><strong>Heart Rate (BPM):</strong> 60-100 bpm at rest</li>
+                    <li><strong>Blood Oxygen (SpO2):</strong> 95-100% saturation</li>
+                    <li><strong>Risk Score:</strong> 0.0 (Low) to 2.0 (Moderate)</li>
+                    <li><strong>Medication Adherence:</strong> 100% compliance</li>
+                    <li><strong>Fall Detection:</strong> 0 falls recorded</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>SmartBrace Medical Guide</strong></p>
+            <p>Complete guide to using your medical monitoring device safely and effectively</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                This guide is for educational purposes. Always consult with your healthcare provider for medical advice.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Filter functionality (if needed for future expansion)
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', setupFilters);
+    </script>
+</body>
+
+</html>
